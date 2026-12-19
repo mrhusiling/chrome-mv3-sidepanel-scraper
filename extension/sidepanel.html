@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>MV3 Side-Panel Scraper</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 14px; font-size: 13px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    h1 { font-size: 15px; margin: 0 0 6px; }
+    label { display: block; color: var(--muted); font-size: 12px; margin-top: 8px; }
+    input { width: 100%; margin-top: 4px; padding: 7px; border-radius: 6px; border: 1px solid var(--border); background: #020617; color: var(--text); }
+    .row { display: flex; gap: 8px; margin-top: 10px; }
+    button { flex: 1; background: var(--accent); color: #082f49; border: none; border-radius: 7px; padding: 8px; font-weight: 700; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+    th, td { border-bottom: 1px solid var(--border); text-align: left; padding: 6px 4px; }
+    th { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <section class="card">
+    <h1>Side-Panel DOM Scraper</h1>
+    <p style="margin:0;color:var(--muted);">AES-GCM WebCrypto token vault + 4-field DOM deduplication.</p>
+    <label>Webhook Endpoint (HTTPS)
+      <input id="endpoint" type="url" placeholder="https://api.example.com/v1/ingest" />
+    </label>
+    <label>API Token (Encrypted in IndexedDB)
+      <input id="token" type="password" placeholder="Optional bearer token" />
+    </label>
+    <div class="row">
+      <button id="btn-save" type="button">Save Vault</button>
+      <button id="btn-scan" type="button">Scan Tab</button>
+      <button id="btn-csv" type="button">Export CSV</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div id="status" style="color:var(--accent);font-weight:600;">Ready</div>
+    <table>
+      <thead><tr><th>Ref ID</th><th>Entity</th><th>Category</th><th>Date</th></tr></thead>
+      <tbody id="rows-body"></tbody>
+    </table>
+  </section>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
